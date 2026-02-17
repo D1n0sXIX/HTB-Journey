@@ -1,0 +1,135 @@
+# Nmap Cheatsheet
+
+## Escaneos Básicos
+
+```bash
+nmap IP                     # Top 1000 puertos
+nmap -F IP                  # Top 100 puertos (Fast)
+nmap -p- IP                 # TODOS los puertos (1-65535)
+nmap -p 22,80,443 IP        # Puertos específicos
+nmap -p 1-1000 IP           # Rango de puertos
+```
+
+## Tipos de Escaneo
+
+```bash
+nmap -sS IP                 # SYN scan (stealth, por defecto con sudo)
+nmap -sT IP                 # TCP connect scan (sin sudo)
+nmap -sU IP                 # UDP scan
+nmap -sV IP                 # Detección de versiones de servicios
+nmap -sC IP                 # Scripts por defecto (equivale a --script=default)
+nmap -A IP                  # Agresivo: OS + versiones + scripts + traceroute
+```
+
+## Optimización de Velocidad
+
+```bash
+nmap -T0 IP                 # Paranoid (muy lento, evasivo)
+nmap -T1 IP                 # Sneaky
+nmap -T2 IP                 # Polite
+nmap -T3 IP                 # Normal (por defecto)
+nmap -T4 IP                 # Aggressive (recomendado en redes fiables)
+nmap -T5 IP                 # Insane (puede perder puertos)
+
+nmap --min-rate 5000 IP     # Mínimo 5000 paquetes/segundo
+nmap --max-rate 1000 IP     # Máximo 1000 paquetes/segundo
+```
+
+## Host Discovery
+
+```bash
+nmap -sn IP                 # Solo ping, sin escaneo de puertos
+nmap -Pn IP                 # Sin ping, asume host activo
+nmap -PE IP                 # ICMP echo request
+nmap --disable-arp-ping IP  # Desactiva ARP ping en red local
+```
+
+## Detección de OS y Servicios
+
+```bash
+nmap -O IP                  # Detección de sistema operativo
+nmap -sV IP                 # Versiones de servicios
+nmap -sV --version-intensity 5 IP  # Intensidad de detección (0-9)
+```
+
+## Scripts NSE
+
+```bash
+nmap --script=default IP              # Scripts por defecto
+nmap --script=vuln IP                 # Scripts de vulnerabilidades
+nmap --script=safe IP                 # Scripts seguros
+nmap --script=http-enum IP            # Script específico
+nmap --script="http-*" IP             # Wildcard
+nmap --script-updatedb                # Actualizar base de datos de scripts
+```
+
+## Output / Reportes
+
+```bash
+nmap -oN scan.txt IP        # Normal (texto)
+nmap -oX scan.xml IP        # XML
+nmap -oG scan.gnmap IP      # Grepeable
+nmap -oA scan IP            # Los tres formatos a la vez
+
+# Generar HTML
+nmap -oX scan.xml --webxml IP
+xsltproc scan.xml -o scan.html
+```
+
+## Evasión de Firewall/IDS
+
+```bash
+nmap -f IP                  # Fragmentar paquetes
+nmap -D RND:10 IP           # Decoys (10 IPs falsas)
+nmap -S IP_FALSA IP         # Spoof source IP
+nmap --source-port 53 IP    # Source port específico (ej: DNS)
+nmap --data-length 25 IP    # Añadir datos random al paquete
+```
+
+## Comandos Combinados Útiles
+
+```bash
+# Escaneo completo rápido y fiable
+nmap -p- --min-rate 3000 -T3 IP
+
+# Escaneo completo con versiones (dos fases)
+nmap -p- --min-rate 3000 -T3 --open IP -oG puertos.txt
+nmap -p PUERTOS -sCV IP
+
+# Escaneo sigiloso con evasión
+nmap -sS -T2 -f --source-port 53 IP
+
+# Escaneo de red completo
+nmap -sn 192.168.1.0/24
+
+# Solo puertos abiertos en output
+nmap -p- --open IP
+```
+
+## Fingerprinting por TTL
+
+| Sistema Operativo | TTL |
+|-------------------|-----|
+| Windows           | 128 |
+| Linux/Unix        | 64  |
+| Cisco/Routers     | 255 |
+| Solaris/AIX       | 254 |
+
+## ncat (Netcat de Nmap)
+
+```bash
+ncat -nv IP PUERTO                    # Conectar a un puerto
+ncat -lvnp PUERTO                     # Listener en un puerto
+sudo ncat -nv --source-port 53 IP PUERTO  # Conectar desde puerto específico
+```
+
+## Tips
+
+- **T4 bloqueado?** → Usa T3 con --min-rate para compensar
+- **Host seems down?** → Añade -Pn
+- **Escaneo lento?** → Usa --min-rate 5000 (cuidado en redes inestables)
+- **Quieres el hostname?** → Usa -sV y mira "Service Info: Host:"
+- **Bypass firewall?** → Prueba --source-port 53 o 80
+
+---
+*HTB Academy - Nmap Module*

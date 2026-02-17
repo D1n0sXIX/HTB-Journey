@@ -1,0 +1,15 @@
+# Nmap 7.98 scan initiated Wed Feb 11 20:53:05 2026 as: /usr/lib/nmap/nmap --privileged -p- --min-rate 3000 -oN puertosPag7.txt 10.129.1.10
+Warning: 10.129.1.10 giving up on port because retransmission cap hit (10).
+Nmap scan report for 10.129.1.10
+Host is up (0.099s latency).
+Not shown: 64659 closed tcp ports (reset), 869 filtered tcp ports (no-response)
+PORT      STATE SERVICE
+22/tcp    open  ssh
+80/tcp    open  http
+110/tcp   open  pop3
+139/tcp   open  netbios-ssn
+143/tcp   open  imap
+445/tcp   open  microsoft-ds
+31337/tcp open  Elite
+
+# Nmap done at Wed Feb 11 20:53:39 2026 -- 1 IP address (1 host up) scanned in 33.91 seconds
