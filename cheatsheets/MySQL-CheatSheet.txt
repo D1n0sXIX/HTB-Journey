@@ -1,0 +1,59 @@
+================================================================================
+                         MySQL CHEAT SHEET — HTB Academy
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GENERAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  mysql -u root -h docker.hackthebox.eu -P 3306 -p   Login a base de datos
+  SHOW DATABASES;                                     Listar bases de datos
+  USE users;                                          Cambiar de base de datos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  CREATE TABLE logins (id INT, ...);                  Crear nueva tabla
+  SHOW TABLES;                                        Listar tablas de la DB actual
+  DESCRIBE logins;                                    Ver propiedades y columnas
+  INSERT INTO table VALUES (val1, ...);               Insertar valores
+  INSERT INTO table(col2) VALUES (val2);              Insertar en columnas específicas
+  UPDATE table SET col1=val WHERE <cond>;             Actualizar valores
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COLUMNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  SELECT * FROM table;                                Mostrar todas las columnas
+  SELECT col1, col2 FROM table;                       Mostrar columnas específicas
+  DROP TABLE logins;                                  Eliminar tabla
+  ALTER TABLE logins ADD newCol INT;                  Añadir columna
+  ALTER TABLE logins RENAME COLUMN a TO b;            Renombrar columna
+  ALTER TABLE logins MODIFY col DATE;                 Cambiar tipo de dato
+  ALTER TABLE logins DROP col;                        Eliminar columna
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OUTPUT & FILTROS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  SELECT * FROM logins ORDER BY column_1;             Ordenar ASC
+  SELECT * FROM logins ORDER BY column_1 DESC;        Ordenar DESC
+  SELECT * FROM logins ORDER BY col1 DESC, id ASC;   Ordenar por dos columnas
+  SELECT * FROM logins LIMIT 2;                       Primeros 2 resultados
+  SELECT * FROM logins LIMIT 1, 2;                    2 resultados desde índice 2
+  SELECT * FROM table WHERE <condition>;              Filtrar por condición
+  SELECT * FROM logins WHERE username LIKE 'admin%'; Filtrar con patrón LIKE
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PRECEDENCIA DE OPERADORES  (mayor → menor prioridad)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Aritmética      /  *  %
+  2. Suma/Resta      +  -
+  3. Comparación     =  >  <  <=  >=  !=  LIKE
+  4. NOT             !
+  5. AND             &&
+  6. OR              ||
+
+================================================================================

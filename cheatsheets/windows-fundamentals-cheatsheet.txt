@@ -1,0 +1,73 @@
+================================================================================
+           HTB - WINDOWS FUNDAMENTALS | Command Cheatsheet
+================================================================================
+
+COMANDO                                                  DESCRIPCION
+--------------------------------------------------------------------------------
+
+xfreerdp /v:<target IP> /u:htb-student /p:<password>
+  -> RDP al objetivo de laboratorio
+
+Get-WmiObject -Class win32_OperatingSystem
+  -> Obtener informacion sobre el sistema operativo
+
+dir c:\ /a
+  -> Ver todos los archivos y directorios en el raiz c:\
+
+tree <directory>
+  -> Visualizacion grafica de la estructura de directorios
+
+tree c:\ /f | more
+  -> Recorrer los resultados del comando tree pagina por pagina
+
+icacls <directory>
+  -> Ver los permisos establecidos en un directorio
+
+icacls c:\users /grant joe:f
+  -> Otorgar a un usuario permisos completos sobre un directorio
+
+icacls c:\users /remove joe
+  -> Eliminar los permisos de un usuario en un directorio
+
+Get-Service
+  -> Cmdlet de PowerShell para ver los servicios en ejecucion
+
+help <command>
+  -> Mostrar el menu de ayuda para un comando especifico
+
+get-alias
+  -> Lista de alias de PowerShell
+
+New-Alias -Name "Show-Files" Get-ChildItem
+  -> Crear un nuevo alias de PowerShell
+
+Get-Module | select Name,ExportedCommands | fl
+  -> Ver modulos importados de PowerShell y sus comandos asociados
+
+Get-ExecutionPolicy -List
+  -> Ver la politica de ejecucion de PowerShell
+
+Set-ExecutionPolicy Bypass -Scope Process
+  -> Establecer la politica de ejecucion para omitir la sesion actual
+
+wmic os list brief
+  -> Obtener informacion sobre el sistema operativo con wmic
+
+Invoke-WmiMethod
+  -> Llamar a metodos de objetos WMI
+
+whoami /user
+  -> Ver el SID del usuario actual
+
+reg query <key>
+  -> Ver informacion sobre una clave de registro
+
+Get-MpComputerStatus
+  -> Comprobar que configuraciones de proteccion de Defender estan habilitadas
+
+sconfig
+  -> Cargar el menu de configuracion del servidor en Windows Server Core
+
+================================================================================
+  HTB Academy | Windows Fundamentals | Referencia rapida de comandos
+================================================================================
